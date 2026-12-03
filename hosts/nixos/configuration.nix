@@ -9,6 +9,10 @@
       ./hardware-configuration.nix
       ./modules/default.nix
      ];
+
+  # Fortnite / Easy Anti-Cheat: CachyOS's signed EAC kernel is the main kernel (Secure Boot on).
+  # false = back to the old setup (normal kernel, EAC as a separate "eac" boot entry).
+  eac.asDefault = true;
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
   #

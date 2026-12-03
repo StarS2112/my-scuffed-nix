@@ -184,6 +184,7 @@ hide_timeout_ms = 0
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
 "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"Mod+XF86AudioMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
 "Mod+Space" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
 "Mod+N" = { action = "spawn noctalia msg media next", allow_when_locked = true }
 "Mod+B" = { action = "spawn noctalia msg media previous", allow_when_locked = true }

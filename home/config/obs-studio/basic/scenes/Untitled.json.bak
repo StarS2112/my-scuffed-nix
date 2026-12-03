@@ -71,7 +71,7 @@
             "versioned_id": "v4l2_input",
             "settings": {
                 "device_id": "/dev/video0",
-                "Brightness": 6,
+                "Brightness": 2,
                 "Contrast": 14,
                 "Saturation": 20,
                 "Gamma": 4,
@@ -292,7 +292,7 @@
             "id": "pipewire-screen-capture-source",
             "versioned_id": "pipewire-screen-capture-source",
             "settings": {
-                "RestoreToken": "slXguPxN2RpLaJOUfzkJ1Q"
+                "RestoreToken": "ALHL1Ds4__qWw61NXnq01Q"
             },
             "mixers": 0,
             "sync": 0,
@@ -437,7 +437,15 @@
             "uuid": "c570b8ee-be18-4520-ad4b-737f17eb521d",
             "id": "text_ft2_source",
             "versioned_id": "text_ft2_source_v2",
-            "settings": {},
+            "settings": {
+                "text": "#fakeall\n#fakeblood\n#originalcontent",
+                "font": {
+                    "face": "Inter Display ExtraBold",
+                    "style": "Regular",
+                    "size": 256,
+                    "flags": 1
+                }
+            },
             "mixers": 0,
             "sync": 0,
             "flags": 0,
@@ -450,6 +458,38 @@
             "push-to-talk": false,
             "push-to-talk-delay": 0,
             "hotkeys": {},
+            "deinterlace_mode": 0,
+            "deinterlace_field_order": 0,
+            "monitoring_type": 0,
+            "private_settings": {}
+        },
+        {
+            "prev_ver": 537001986,
+            "name": "Browser 6",
+            "uuid": "8462d4c3-2115-422e-aeec-c6e5652f115f",
+            "id": "browser_source",
+            "versioned_id": "browser_source",
+            "settings": {
+                "url": "https://reactive.fugi.tech/custom/rwxvgdlsl05q"
+            },
+            "mixers": 255,
+            "sync": 0,
+            "flags": 0,
+            "volume": 1.0,
+            "balance": 0.5,
+            "enabled": true,
+            "muted": false,
+            "push-to-mute": false,
+            "push-to-mute-delay": 0,
+            "push-to-talk": false,
+            "push-to-talk-delay": 0,
+            "hotkeys": {
+                "libobs.mute": [],
+                "libobs.unmute": [],
+                "libobs.push-to-mute": [],
+                "libobs.push-to-talk": [],
+                "ObsBrowser.Refresh": []
+            },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
@@ -541,19 +581,19 @@
                         "id": 29,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 355.0,
+                            "x": 356.0,
                             "y": 0.0
                         },
                         "pos_rel": {
-                            "x": -1.1203703880310059,
+                            "x": -1.1185184717178345,
                             "y": -1.0
                         },
                         "scale": {
-                            "x": 0.8151041865348816,
+                            "x": 0.8145833611488342,
                             "y": 0.8148148059844971
                         },
                         "scale_rel": {
-                            "x": 0.8151041865348816,
+                            "x": 0.8145833611488342,
                             "y": 0.8148148059844971
                         },
                         "bounds": {
@@ -596,20 +636,20 @@
                         "id": 19,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 693.0,
+                            "x": 595.0,
                             "y": 1080.0
                         },
                         "pos_rel": {
-                            "x": -0.49444442987442017,
+                            "x": -0.6759259104728699,
                             "y": 1.0
                         },
                         "scale": {
-                            "x": 0.3609375059604645,
-                            "y": 0.3611111044883728
+                            "x": 0.3098958432674408,
+                            "y": 0.31018519401550293
                         },
                         "scale_rel": {
-                            "x": 0.3609375059604645,
-                            "y": 0.3611111044883728
+                            "x": 0.3098958432674408,
+                            "y": 0.31018519401550293
                         },
                         "bounds": {
                             "x": 0.0,
@@ -1014,61 +1054,6 @@
                             "duration": 300
                         },
                         "private_settings": {}
-                    },
-                    {
-                        "name": "Text (FreeType 2) 3",
-                        "source_uuid": "c570b8ee-be18-4520-ad4b-737f17eb521d",
-                        "visible": true,
-                        "locked": false,
-                        "rot": 0.0,
-                        "scale_ref": {
-                            "x": 1920.0,
-                            "y": 1080.0
-                        },
-                        "align": 5,
-                        "bounds_type": 0,
-                        "bounds_align": 0,
-                        "bounds_crop": false,
-                        "crop_left": 0,
-                        "crop_top": 0,
-                        "crop_right": 0,
-                        "crop_bottom": 0,
-                        "id": 35,
-                        "group_item_backup": false,
-                        "pos": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "pos_rel": {
-                            "x": -1.7777777910232544,
-                            "y": -1.0
-                        },
-                        "scale": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "scale_rel": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "bounds": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "bounds_rel": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "scale_filter": "disable",
-                        "blend_method": "default",
-                        "blend_type": "normal",
-                        "show_transition": {
-                            "duration": 300
-                        },
-                        "hide_transition": {
-                            "duration": 300
-                        },
-                        "private_settings": {}
                     }
                 ]
             },
@@ -1104,9 +1089,7 @@
                 "libobs.show_scene_item.33": [],
                 "libobs.hide_scene_item.33": [],
                 "libobs.show_scene_item.34": [],
-                "libobs.hide_scene_item.34": [],
-                "libobs.show_scene_item.35": [],
-                "libobs.hide_scene_item.35": []
+                "libobs.hide_scene_item.34": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
@@ -1152,7 +1135,7 @@
             "id": "scene",
             "versioned_id": "scene",
             "settings": {
-                "id_counter": 12,
+                "id_counter": 13,
                 "custom_size": false,
                 "items": [
                     {
@@ -1232,11 +1215,11 @@
                         "group_item_backup": false,
                         "pos": {
                             "x": 1920.0,
-                            "y": 1000.0
+                            "y": 292.0
                         },
                         "pos_rel": {
                             "x": 1.7777777910232544,
-                            "y": 0.8518518209457397
+                            "y": -0.4592592120170593
                         },
                         "scale": {
                             "x": 0.27031248807907104,
@@ -1268,7 +1251,7 @@
                     {
                         "name": "Browser 2",
                         "source_uuid": "4997bbc1-a10c-4ad6-91f0-1fcbc8b9e1d6",
-                        "visible": false,
+                        "visible": true,
                         "locked": false,
                         "rot": 0.0,
                         "scale_ref": {
@@ -1496,7 +1479,7 @@
                             "y": 1080.0
                         },
                         "align": 5,
-                        "bounds_type": 0,
+                        "bounds_type": 2,
                         "bounds_align": 0,
                         "bounds_crop": false,
                         "crop_left": 0,
@@ -1507,11 +1490,11 @@
                         "group_item_backup": false,
                         "pos": {
                             "x": 0.0,
-                            "y": 0.0
+                            "y": 404.0
                         },
                         "pos_rel": {
                             "x": -1.7777777910232544,
-                            "y": -1.0
+                            "y": -0.2518518567085266
                         },
                         "scale": {
                             "x": 1.0,
@@ -1520,6 +1503,61 @@
                         "scale_rel": {
                             "x": 1.0,
                             "y": 1.0
+                        },
+                        "bounds": {
+                            "x": 340.0,
+                            "y": 162.0
+                        },
+                        "bounds_rel": {
+                            "x": 0.6296296119689941,
+                            "y": 0.30000001192092896
+                        },
+                        "scale_filter": "disable",
+                        "blend_method": "default",
+                        "blend_type": "normal",
+                        "show_transition": {
+                            "duration": 300
+                        },
+                        "hide_transition": {
+                            "duration": 300
+                        },
+                        "private_settings": {}
+                    },
+                    {
+                        "name": "Browser 6",
+                        "source_uuid": "8462d4c3-2115-422e-aeec-c6e5652f115f",
+                        "visible": true,
+                        "locked": false,
+                        "rot": 0.0,
+                        "scale_ref": {
+                            "x": 1920.0,
+                            "y": 1080.0
+                        },
+                        "align": 5,
+                        "bounds_type": 0,
+                        "bounds_align": 0,
+                        "bounds_crop": false,
+                        "crop_left": 0,
+                        "crop_top": 0,
+                        "crop_right": 0,
+                        "crop_bottom": 0,
+                        "id": 13,
+                        "group_item_backup": false,
+                        "pos": {
+                            "x": 1728.0,
+                            "y": 242.0
+                        },
+                        "pos_rel": {
+                            "x": 1.4222222566604614,
+                            "y": -0.5518518686294556
+                        },
+                        "scale": {
+                            "x": 0.23999999463558197,
+                            "y": 0.23999999463558197
+                        },
+                        "scale_rel": {
+                            "x": 0.23999999463558197,
+                            "y": 0.23999999463558197
                         },
                         "bounds": {
                             "x": 0.0,
@@ -1568,7 +1606,9 @@
                 "libobs.show_scene_item.9": [],
                 "libobs.hide_scene_item.9": [],
                 "libobs.show_scene_item.12": [],
-                "libobs.hide_scene_item.12": []
+                "libobs.hide_scene_item.12": [],
+                "libobs.show_scene_item.13": [],
+                "libobs.hide_scene_item.13": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
@@ -1583,7 +1623,7 @@
             "id": "scene",
             "versioned_id": "scene",
             "settings": {
-                "id_counter": 12,
+                "id_counter": 13,
                 "custom_size": false,
                 "items": [
                     {
@@ -1717,20 +1757,20 @@
                         "id": 2,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 622.0,
+                            "x": 355.0,
                             "y": 0.0
                         },
                         "pos_rel": {
-                            "x": -0.6259258985519409,
+                            "x": -1.1203703880310059,
                             "y": -1.0
                         },
                         "scale": {
-                            "x": 0.3812499940395355,
-                            "y": 0.38148146867752075
+                            "x": 0.559374988079071,
+                            "y": 0.5592592358589172
                         },
                         "scale_rel": {
-                            "x": 0.3812499940395355,
-                            "y": 0.38148146867752075
+                            "x": 0.559374988079071,
+                            "y": 0.5592592358589172
                         },
                         "bounds": {
                             "x": 1.0,

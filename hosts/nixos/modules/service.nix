@@ -6,6 +6,11 @@
   services.flatpak.enable = true;
 # services.openssh.enable = true;
 
+   services.smartd = {
+    enable = true;
+    autodetect = true;
+  };
+
   services.udev.packages = [
   (pkgs.writeTextFile {
     name = "mouse-hidraw-udev-rules";

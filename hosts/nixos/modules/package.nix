@@ -12,9 +12,12 @@
     btop
     unrar
     easyeffects
+    gsmartcontrol
+    gnome-disk-utility
     cava
     fuse
     vim
+    claude-code
     fastfetch
     wget
     ntfs3g
@@ -22,10 +25,12 @@
     file
 #     steam
     mangohud
+    discord
     lsfg-vk
     lsfg-vk-ui
     vulkan-tools
     steam-run
+    qbittorrent
     lutris
     protonplus
     inputs.fetch.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -70,6 +75,8 @@
     swappy
     slurp
     fuzzel
+     _7zz
+     peazip
     unzip
     xwayland-satellite
    ];

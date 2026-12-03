@@ -9,11 +9,11 @@
     /* --- MATUGEN COLOR MAPPING --- */
 
     /* Primary Accents (Blue mapping) */
-    --blue1: #cde7ef;
-    --blue2: #5b737a;
-    --blue3: #b1cbd3;
-    --blue4: #e0f8ff;
-    --blue5: #1c343a;
+    --blue1: #ffdbd1;
+    --blue2: #e76c46;
+    --blue3: #ffb59f;
+    --blue4: #170200;
+    --blue5: #5f1600;
 
     /* Error / Danger (Red mapping) */
     --red1: #E85E75;
@@ -23,26 +23,26 @@
     --red5: #7D1224;
 
     /* Secondary Accents (Pink mapping -> Secondary) */
-    --pink1: #dbe4e7;
-    --pink2: #3f484b;
-    --pink3: #bfc8cb;
-    --pink4: #adb7ba;
+    --pink1: #ffdbd1;
+    --pink2: #6c3829;
+    --pink3: #ffb59f;
+    --pink4: #eca48e;
     /* ИСПРАВЛЕНО: inverse_secondary -> on_secondary (это темный цвет в темной теме) */
-    --pink5: #293234;
+    --pink5: #512315;
 
     /* Tertiary Accents (Teal mapping -> Tertiary) */
-    --teal1: #edddf7;
-    --teal2: #776a81;
-    --teal3: #d1c1db;
-    --teal4: #fbefff;
+    --teal1: #ffe174;
+    --teal2: #c5a93c;
+    --teal3: #e2c555;
+    --teal4: #4c3e00;
     /* ИСПРАВЛЕНО: inverse_tertiary -> on_tertiary */
-    --teal5: #372c40;
+    --teal5: #3b2f00;
 
     /* Purple mapping */
     --purple1: #997FDC;
-    --purple2: #bfc8cb;
-    --purple3: #bfc8cb;
-    --purple4: #adb7ba;
+    --purple2: #ffb59f;
+    --purple3: #ffb59f;
+    --purple4: #eca48e;
     --purple5: #3D2380;
 
     /* Green & Yellow (Static) */
@@ -59,23 +59,23 @@
     --yellow5: #6E520D;
 
     /* Neutrals / Greys (Surface Mapping) */
-    --grey1: #8c9294;
-    --grey2: #42484a;
-    --grey3: #343535;
-    --grey4: #292a2a;
-    --grey5: #1f2020;
-    --grey6: #121414;
-    --grey7: #121414;
+    --grey1: #a68b83;
+    --grey2: #57423c;
+    --grey3: #3f322e;
+    --grey4: #342724;
+    --grey5: #291d1a;
+    --grey6: #1b110e;
+    --grey7: #1b110e;
     --grey8: #000000;
 
     /* Text */
-    --white1: #e3e2e2;
-    --white2: #c2c7c9;
-    --white3: #c2c7c9;
+    --white1: #f4ded8;
+    --white2: #dec0b7;
+    --white3: #dec0b7;
     --white4: #C2C2C2;
     --white5: #ADADAD;
 
-    --black1: #e3e2e2;
+    --black1: #f4ded8;
     --black2: #1F1F1F;
     --black3: #333333;
     --black4: #474747;
@@ -101,7 +101,7 @@
 
     --text_disabled: var(--text_muted);
     --text_inactive: var(--white2);
-    --text_on_primary: #1c343a;
+    --text_on_primary: #5f1600;
 
     /* Layout */
     --font_base_value: var(--obsFontScale);

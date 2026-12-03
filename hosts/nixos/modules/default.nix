@@ -12,5 +12,6 @@
     ./font.nix
     ./user.nix
     ./environment.nix
+    ./eac
   ];
 }

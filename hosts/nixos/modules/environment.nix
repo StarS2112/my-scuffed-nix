@@ -13,7 +13,6 @@
     f = "fastfetch";
     ff = "fetch";
     rebuild-force =  "sudo nixos-rebuild switch --flake ~/nixos-config/#nixos";
-    rebuild-etc = "sudo nixos-rebuild switch";
     rebuild = "git -C ~/nixos-config add . && sudo nixos-rebuild switch --flake ~/nixos-config/#nixos";
     update = "nix flake update --flake ~/nixos-config";
     edit-conf = "kate ~/nixos-config/hosts/nixos/configuration.nix";
