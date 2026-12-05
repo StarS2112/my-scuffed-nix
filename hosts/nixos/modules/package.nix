@@ -39,6 +39,7 @@
     kitty
     brave
     vesktop
+    telegram-desktop
     spicetify-cli
     kdePackages.partitionmanager
     kdePackages.dolphin

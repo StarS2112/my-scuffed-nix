@@ -292,7 +292,7 @@
             "id": "pipewire-screen-capture-source",
             "versioned_id": "pipewire-screen-capture-source",
             "settings": {
-                "RestoreToken": "ALHL1Ds4__qWw61NXnq01Q"
+                "RestoreToken": "5Uj9gOjIGo_So5auByJ_6Q"
             },
             "mixers": 0,
             "sync": 0,
@@ -1214,12 +1214,12 @@
                         "id": 3,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 1920.0,
+                            "x": 519.0,
                             "y": 292.0
                         },
                         "pos_rel": {
-                            "x": 1.7777777910232544,
-                            "y": -0.4592592120170593
+                            "x": -0.8166666626930237,
+                            "y": -0.45925915241241455
                         },
                         "scale": {
                             "x": 0.27031248807907104,
@@ -1471,7 +1471,7 @@
                     {
                         "name": "Text (FreeType 2) 3",
                         "source_uuid": "c570b8ee-be18-4520-ad4b-737f17eb521d",
-                        "visible": true,
+                        "visible": false,
                         "locked": false,
                         "rot": 0.0,
                         "scale_ref": {
@@ -1526,7 +1526,7 @@
                     {
                         "name": "Browser 6",
                         "source_uuid": "8462d4c3-2115-422e-aeec-c6e5652f115f",
-                        "visible": true,
+                        "visible": false,
                         "locked": false,
                         "rot": 0.0,
                         "scale_ref": {
@@ -2291,8 +2291,8 @@
             "name": "Scene 2"
         }
     ],
-    "current_scene": "Scene 3",
-    "current_program_scene": "Scene 3",
+    "current_scene": "Scene 4",
+    "current_program_scene": "Scene 4",
     "canvases": [],
     "current_transition": "Fade",
     "transition_duration": 300,
