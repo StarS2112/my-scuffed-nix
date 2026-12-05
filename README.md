@@ -81,5 +81,7 @@ or to borrow bits from, rather than as-is.
 * [Noctalia](https://github.com/noctalia-dev/noctalia) and [Umbriel](https://github.com/noctalia-dev/umbriel)
 * [nix-cachyos-kernel](https://github.com/xddxdd/nix-cachyos-kernel) and [CachyOS](https://cachyos.org)
 * The EAC setup is adapted from
-  [Afterlight0338/fortnite-nixos-claudified](https://github.com/Afterlight0338/fortnite-nixos-claudified),
-  made with [Claude Code](https://claude.com/claude-code). Licenses are in that folder.
+  [Afterlight0338/fortnite-nixos-claudified](https://github.com/Afterlight0338/fortnite-nixos-claudified).
+  Licenses are in that folder.
+* Claude (Anthropic), through [Claude Code](https://claude.com/claude-code): adapted the EAC setup
+  to this machine, the Epic launcher wrapper, this README and INSTALL.md.
