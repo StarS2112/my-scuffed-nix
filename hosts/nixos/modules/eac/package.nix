@@ -2,8 +2,8 @@
 # EAC CA. Adapted from github:Afterlight0338/fortnite-nixos-claudified (NVIDIA parts removed: this
 # machine has an AMD GPU, and amdgpu ships inside the signed kernel package).
 #
-# To update: bump pkgver/pkgrel, fix the hashes (a wrong hash just fails the build), and
-# re-extract kernel-config from the new vmlinuz (scripts/extract-ikconfig).
+# To update: see "Updating the kernel" in README.md (bump pkgver/pkgrel, fix the hashes, and
+# re-extract kernel-config from the new vmlinuz).
 {
   lib,
   pkgs,
