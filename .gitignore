@@ -15,21 +15,13 @@ secrets/
 home/config/obs-studio/logs/
 home/config/obs-studio/profiler_data/
 home/config/obs-studio/.sentinel/
-home/config/obs-studio/plugin_config/obs-browser/
-home/config/obs-studio/logs/
-*.bak
-home/config/obs-studio/plugin_config/obs-browser/
-home/config/obs-studio/logs/
-*.bak
-home/config/obs-studio/plugin_config/obs-browser/
-home/config/obs-studio/logs/
-*.bak
-home/config/obs-studio/.sentinel/
-home/config/obs-studio/logs/
 home/config/obs-studio/plugin_config/
 home/config/obs-studio/plugin_manager/
-home/config/obs-studio/profiler_data/
+# service.json holds the stream key: keep it out of this (public) repo
+home/config/obs-studio/basic/profiles/*/service.json
+# OBS (and other apps) write automatic backups as *.bak
 *.bak
+
 home/local/state/noctalia/*
 !home/local/state/noctalia/settings.toml
 !home/local/state/noctalia/plugins/
