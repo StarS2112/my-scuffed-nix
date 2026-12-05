@@ -17,7 +17,7 @@ all of its NVIDIA parts were dropped. `amdgpu` is in the signed kernel package.
 | `kernel.nix` | Presents the prebuilt kernel to NixOS without rebuilding or re-signing it |
 | `kernel-config` | The kernel's own config, extracted from the signed image |
 | `eac-boot.nix` | The `eac-boot` command (`setup`, `status`, and `boot`/`cancel` for the specialisation mode) |
-| `epic-games.nix` | The `epic-games` launcher wrapper + "Epic Games Launcher" menu entry |
+| `epic-games.nix` | The `epic-games` launcher wrapper, the "Epic Games Launcher" and "Fortnite" menu entries, and their icons |
 
 ## Modes (`eac.asDefault` in `hosts/nixos/configuration.nix`)
 

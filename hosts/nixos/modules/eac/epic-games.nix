@@ -31,6 +31,7 @@ let
       findutils
       python3
       squashfuse
+      icoutils
       libnotify
     ];
     text = ''
@@ -58,6 +59,43 @@ let
       trap cleanup EXIT
       squashfuse -o "offset=$offset" "$img" "$mnt" || { echo "epic-games: could not mount $img" >&2; exit 1; }
 
+      # Menu icons, taken from the user's own files (Epic's logos are not in this repo): the launcher
+      # icon from the AppImage, Fortnite's from its .exe once it is installed. Never fatal.
+      install_icons() {
+        local data icons fn_dir exe name tmp
+        data=''${XDG_DATA_HOME:-$HOME/.local/share}
+        icons="$data/icons/hicolor/256x256/apps"
+        mkdir -p "$icons"
+        cmp -s "$mnt/epic-games-launcher.png" "$icons/epic-games-launcher.png" \
+          || install -m644 "$mnt/epic-games-launcher.png" "$icons/epic-games-launcher.png"
+        [ -s "$icons/fortnite.png" ] && return 0
+        fn_dir=$(python3 -I -c '
+      import json, sys
+      d = ""
+      for line in open(sys.argv[1]):
+          try:
+              e = json.loads(line)
+          except ValueError:
+              continue
+          if e.get("artifactId") == "Fortnite" and e.get("dir"):
+              d = e["dir"]
+      print(d)' "$data/com.epicgames.eglv2/installations.jsonl" 2>/dev/null) || return 0
+        exe="$fn_dir/FortniteGame/Binaries/Win64/FortniteLauncher.exe"
+        [ -n "$fn_dir" ] && [ -f "$exe" ] || return 0
+        # The largest icon image in the .exe (a 256x256 PNG).
+        name=$(wrestool -l -t3 "$exe" 2>/dev/null \
+          | sed -nE 's/.*--name=([^ ]+) .*size=([0-9]+)\].*/\2 \1/p' | sort -rn | head -n1 | cut -d' ' -f2)
+        [ -n "$name" ] || return 0
+        tmp="$icons/.fortnite.png.tmp"
+        if wrestool -x -t3 -n "$name" --raw "$exe" > "$tmp" 2>/dev/null \
+          && [ "$(head -c 4 "$tmp" | od -An -tx1 | tr -d ' \n')" = 89504e47 ]; then
+          mv "$tmp" "$icons/fortnite.png"
+        else
+          rm -f "$tmp"
+        fi
+      }
+      install_icons || true
+
       # Not exec: the mount has to be removed when the launcher exits.
       APPIMAGE="$img" APPDIR="$mnt" ARGV0="$img" \
       LD_LIBRARY_PATH="${extraLibs}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
@@ -76,8 +114,20 @@ let
     # Also registers the com.epicgames.launcher:// link handler (login, store links).
     mimeTypes = [ "x-scheme-handler/com.epicgames.launcher" ];
   };
+  # Starts Fortnite through the launcher's deep link (the launcher's own "desktop shortcut" would
+  # run the .AppImage directly, without this wrapper). App id = namespace:itemId:artifactId from
+  # ~/.local/share/com.epicgames.eglv2/installations.jsonl. "%%" is a literal "%" in a .desktop Exec.
+  fortniteItem = pkgs.makeDesktopItem {
+    name = "fortnite";
+    desktopName = "Fortnite";
+    comment = "Fortnite (via the Epic Games Launcher)";
+    exec = ''epic-games "com.epicgames.launcher://apps/fn%%3A4fe75bbc5a674f4f9b356b5c90567da5%%3AFortnite?action=launch&silent=true"'';
+    icon = "fortnite";
+    categories = [ "Game" ];
+  };
 in
 [
   launcher
   desktopItem
+  fortniteItem
 ]
