@@ -12,9 +12,7 @@
     btop
     unrar
     easyeffects
-    reaper
     gsmartcontrol
-    gnome-disk-utility
     cava
     fuse
     vim
@@ -78,7 +76,6 @@
     slurp
     fuzzel
      _7zz
-     peazip
     unzip
     xwayland-satellite
    ];
