@@ -13,5 +13,6 @@
     ./user.nix
     ./environment.nix
     ./eac
+    ./chromium-amd-fix.nix
   ];
 }
