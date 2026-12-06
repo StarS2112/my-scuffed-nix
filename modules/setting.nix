@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, username, ... }:
 
 {
   nix.gc = {
@@ -7,7 +7,7 @@
     options = "--max-old-generations 2"; # Keep 2 old + 1 current = 3 total
   };
 
-  nix.settings.trusted-users = [ "root" "stars" ];
+  nix.settings.trusted-users = [ "root" username ];
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings = {
     extra-substituters = [
@@ -31,7 +31,7 @@
   };
 
   systemd.tmpfiles.rules = [
-    "d /etc/brave/policies/managed 0755 stars users -"
-    "f+ /home/stars/.config/mimeapps.list 0644 stars users - [Default Applications]\\ninode/directory=org.kde.dolphin.desktop\\napplication/x-zerosize=org.kde.kate.desktop\\nx-scheme-handler/discord=vesktop.desktop\\nx-scheme-handler/discord-1216669957799018608=discord-1216669957799018608.desktop\\n"
+    "d /etc/brave/policies/managed 0755 ${username} users -"
+    "f+ /home/${username}/.config/mimeapps.list 0644 ${username} users - [Default Applications]\\ninode/directory=org.kde.dolphin.desktop\\napplication/x-zerosize=org.kde.kate.desktop\\nx-scheme-handler/discord=vesktop.desktop\\nx-scheme-handler/discord-1216669957799018608=discord-1216669957799018608.desktop\\n"
   ];
 }

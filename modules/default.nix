@@ -12,7 +12,7 @@
     ./font.nix
     ./user.nix
     ./environment.nix
+    ./apps
     ./eac
-    ./chromium-amd-fix.nix
   ];
 }

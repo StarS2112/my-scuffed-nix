@@ -19,12 +19,14 @@ all of its NVIDIA parts were dropped. `amdgpu` is in the signed kernel package.
 | `eac-boot.nix` | The `eac-boot` command (`setup`, `status`, and `boot`/`cancel` for the specialisation mode) |
 | `epic-games.nix` | The `epic-games` launcher wrapper, the "Epic Games Launcher" and "Fortnite" menu entries, and their icons |
 
-## Modes (`eac.asDefault` in `hosts/nixos/configuration.nix`)
+## Modes (`eac.enable` / `eac.asDefault` in `hosts/nixos/configuration.nix`)
 
-* **`true` (current):** the EAC kernel is the main system. Secure Boot stays **on**, and "CachyOS EAC"
+Nothing here is active unless `eac.enable = true;`. Then:
+
+* **`eac.asDefault = true;` (current):** the EAC kernel is the main system. Secure Boot stays **on**, and "CachyOS EAC"
   is first in the firmware BootOrder. Rebuild normally. Rebuilds never touch firmware boot entries
   (`canTouchEfiVariables = false`).
-* **`false`:** the normal kernel is the main system and EAC is an extra `eac` boot entry. To play:
+* **`eac.asDefault = false;`:** the normal kernel is the main system and EAC is an extra `eac` boot entry. To play:
   run `eac-boot`, set Secure Boot on in the BIOS, and pick "CachyOS EAC" in Boot Override. Set
   Secure Boot off again afterwards. Then run `eac-boot setup` once to move the firmware entry to
   the end of BootOrder.

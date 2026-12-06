@@ -47,6 +47,11 @@ let
   };
 in
 {
+  options.eac.enable = lib.mkEnableOption ''
+    the Fortnite / Easy Anti-Cheat setup: CachyOS's signed EAC kernel (as an extra "eac" boot entry,
+    or as the main kernel with eac.asDefault), the eac-boot command, and the Epic Games Launcher
+    wrapper with its Fortnite menu entry. Needs a one-time Secure Boot setup, see README.md'';
+
   options.eac.asDefault = lib.mkOption {
     type = lib.types.bool;
     default = false;
@@ -58,7 +63,7 @@ in
     '';
   };
 
-  config = lib.mkMerge [
+  config = lib.mkIf cfg.enable (lib.mkMerge [
     {
       # Always on the ESP: CachyOS's signed systemd-boot (copied byte for byte, never re-signed)
       # and the CachyOS EAC CA in DER form, for the BIOS "DB Management > Append" dialog.
@@ -83,5 +88,5 @@ in
         system.nixos.tags = [ "eac" ];
       };
     })
-  ];
+  ]);
 }

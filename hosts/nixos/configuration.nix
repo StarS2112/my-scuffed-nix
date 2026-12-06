@@ -7,12 +7,37 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./modules/default.nix
+      # The shared config: desktop, terminal, core apps, and the optional groups below.
+      ../../modules
+      # Tweaks for this machine only (tablet, mouse, AMD GPU fix).
+      ./local
      ];
 
-  # Fortnite / Easy Anti-Cheat: CachyOS's signed EAC kernel is the main kernel (Secure Boot on).
-  # false = back to the old setup (normal kernel, EAC as a separate "eac" boot entry).
-  eac.asDefault = true;
+  # Optional app groups, all off unless switched on here (see modules/apps/).
+  dots = {
+    gaming = {
+      enable = true;    # Steam, steam-run, Lutris, ProtonPlus, MangoHud, lsfg-vk
+      slsSteam = true;  # SLSsteam injected into Steam (false = plain Steam)
+    };
+    streaming.enable = true;   # OBS Studio + plugins, v4l-utils
+    chat.enable = true;        # Discord, Vesktop, Telegram
+    browser.enable = true;     # Brave
+    media.enable = true;       # ffmpeg (full), spicetify, cava
+    audioTools.enable = true;  # EasyEffects, qpwgraph
+    phone.enable = true;       # android-tools, scrcpy
+    disks.enable = true;       # Partition Manager, Filelight, GSmartControl, smartd
+    dev.enable = true;         # Claude Code, Python
+    downloads.enable = true;   # qBittorrent
+  };
+
+  # Fortnite / Easy Anti-Cheat (modules/eac/README.md).
+  eac = {
+    enable = true;
+    # CachyOS's signed EAC kernel is the main kernel (Secure Boot on).
+    # false = normal kernel, EAC as a separate "eac" boot entry.
+    asDefault = true;
+  };
+
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
   #

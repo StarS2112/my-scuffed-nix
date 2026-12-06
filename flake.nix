@@ -20,18 +20,22 @@
      };
    };
 
-  outputs = { nixpkgs, home-manager, ... }@inputs: {
+  outputs = { nixpkgs, home-manager, ... }@inputs:
+  let
+    # Your login name. The only place it is set: modules and home.nix get it from here.
+    username = "stars";
+  in {
    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
      system = "x86_64-linux";
-     specialArgs = { inherit inputs; };
+     specialArgs = { inherit inputs username; };
      modules = [
        ./hosts/nixos/configuration.nix
       home-manager.nixosModules.home-manager
       {
        home-manager.useGlobalPkgs = true;
        home-manager.useUserPackages = true;
-       home-manager.extraSpecialArgs = { inherit inputs; };
-       home-manager.users.stars = import ./home/home.nix;
+       home-manager.extraSpecialArgs = { inherit inputs username; };
+       home-manager.users.${username} = import ./home/home.nix;
       }
        ({ pkgs, ... }: {
         nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];

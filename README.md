@@ -12,7 +12,7 @@ My NixOS config and dotfiles: a flake with Home Manager, the Umbriel compositor 
 | **Compositor** | [Umbriel](https://github.com/noctalia-dev/umbriel) (Wayland, wlroots) |
 | **Shell / bar / greeter** | [Noctalia](https://github.com/noctalia-dev/noctalia) |
 | **Terminal** | kitty + fish + starship |
-| **Kernel** | CachyOS's signed EAC kernel (default, see below), or regular CachyOS via [nix-cachyos-kernel](https://github.com/xddxdd/nix-cachyos-kernel) |
+| **Kernel** | CachyOS via [nix-cachyos-kernel](https://github.com/xddxdd/nix-cachyos-kernel), or CachyOS's signed EAC kernel (see below) |
 | **Audio** | PipeWire + EasyEffects |
 | **Gaming** | Steam, Lutris, ProtonPlus, MangoHud, lsfg-vk, Epic Games Launcher |
 | **Other** | OBS (with plugins), Brave, Vesktop, Dolphin/Kate (KDE apps), gpu-screen-recorder |
@@ -21,29 +21,33 @@ My NixOS config and dotfiles: a flake with Home Manager, the Umbriel compositor 
 
 Fortnite's anti-cheat needs a kernel signed by a key Epic trusts. This config can boot **CachyOS's
 signed EAC kernel, unmodified**, as the main kernel (Secure Boot stays on). Setup, BIOS steps and
-kernel updates are in [`hosts/nixos/modules/eac/README.md`](hosts/nixos/modules/eac/README.md).
+kernel updates are in [`modules/eac/README.md`](modules/eac/README.md).
 
 ## Layout
 
 ```
-flake.nix                      inputs + the "nixos" system (Home Manager, CachyOS kernel)
-hosts/nixos/
-  configuration.nix            entry point, stateVersion, eac.asDefault
-  hardware-configuration.nix   this machine's disks and modules
-  modules/
-    audio.nix                  PipeWire, rtkit
-    bootloader.nix             systemd-boot
-    eac/                       Fortnite / Easy Anti-Cheat (own README)
-    environment.nix            shell aliases, Wayland env vars
-    font.nix                   fonts
-    hardware.nix               graphics, uinput, OpenTabletDriver
-    locale.nix                 time zone, locale, keyboard
-    noctalia.nix               Umbriel, Noctalia, greeter, portals
-    package.nix                system packages
-    program.nix                fish, OBS, AppImage, Steam, nix-ld
-    service.nix                udisks, gvfs, flatpak, smartd, udev rules
-    setting.nix                nix settings + caches, GC, hostname, default apps
-    user.nix                   the user account
+flake.nix                      inputs, your username, and the "nixos" system (Home Manager, CachyOS kernel)
+modules/                       the shared config
+  apps/                        optional app groups, each a switch: dots.<group>.enable (off by default)
+    gaming.nix  streaming.nix  chat.nix  browser.nix  media.nix  audio-tools.nix
+    phone.nix  disks.nix  dev.nix  downloads.nix
+  eac/                         Fortnite / Easy Anti-Cheat: eac.enable (own README)
+  audio.nix                    PipeWire (+ JACK), rtkit, realtime limits for the audio group
+  bootloader.nix               systemd-boot
+  environment.nix              shell aliases, Wayland env vars
+  font.nix                     fonts
+  hardware.nix                 graphics, uinput
+  locale.nix                   time zone, locale, keyboard
+  noctalia.nix                 Umbriel, Noctalia, greeter, portals, gpu-screen-recorder
+  package.nix                  base packages (always installed)
+  program.nix                  fish, AppImage support, nix-ld
+  service.nix                  udisks, gvfs, flatpak
+  setting.nix                  nix settings + caches, GC, hostname, default apps
+  user.nix                     the user account
+hosts/nixos/                   my machine
+  configuration.nix            which app groups are on, EAC switches, stateVersion
+  hardware-configuration.nix   my disks and kernel modules
+  local/                       tweaks for my hardware only: tablet, mouse, AMD GPU workaround
 home/
   home.nix                     Home Manager: git, starship, dotfile symlinks
   config/                      ~/.config files (fish, kitty, noctalia, umbriel, obs-studio, ...)
@@ -56,13 +60,14 @@ without a rebuild.
 ## Install
 
 See **[INSTALL.md](INSTALL.md)**. In short: install NixOS, enable flakes, clone this repo to
-`~/nixos-config`, change the username, paths and git identity, then
-`sudo nixos-rebuild switch --flake ~/nixos-config#nixos`.
+`~/nixos-config`, set your username in `flake.nix` and your git identity in `home/home.nix`, pick
+your app groups, then `sudo nixos-rebuild switch --flake ~/nixos-config#nixos`.
 
 * **Use your own `hardware-configuration.nix`** (`cp /etc/nixos/hardware-configuration.nix hosts/nixos/`).
   The one here is for my disks, and your system won't boot with it.
-* **The default kernel is the signed EAC kernel.** On an NVIDIA GPU, set `eac.asDefault = false;`
-  in `hosts/nixos/configuration.nix` (details in INSTALL.md).
+* **Most of it is optional.** The base is the desktop, terminal and file manager. Everything else
+  (gaming, streaming, chat, browser, the EAC kernel, ...) is a switch in
+  `hosts/nixos/configuration.nix`, off unless you turn it on.
 
 This is my personal setup, made for my machine (Ryzen 5 5600, RX 550). Use it as a starting point
 or to borrow bits from, rather than as-is.

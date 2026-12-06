@@ -1,9 +1,9 @@
-{pkgs, ... }:
+{ pkgs, username, ... }:
 
 {
-  users.users."stars" = {
+  users.users.${username} = {
     isNormalUser = true;
-    description = "stars-nix";
+    description = "${username}-nix";
     extraGroups = [ "networkmanager" "wheel" "audio" ];
     packages = with pkgs; [];
     shell = pkgs.fish;
