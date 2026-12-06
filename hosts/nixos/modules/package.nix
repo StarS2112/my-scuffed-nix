@@ -12,6 +12,7 @@
     btop
     unrar
     easyeffects
+    reaper
     gsmartcontrol
     gnome-disk-utility
     cava
