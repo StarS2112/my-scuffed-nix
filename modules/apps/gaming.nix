@@ -31,5 +31,11 @@ in
       lsfg-vk-ui
       vulkan-tools
     ];
+
+  systemd.user.tmpfiles.rules = lib.mkIf cfg.slsSteam [
+      "d %h/.local/share/SLSsteam 0755 - - -"
+      "L+ %h/.local/share/SLSsteam/SLSsteam.so - - - - ${sls}/SLSsteam.so"
+      "L+ %h/.local/share/SLSsteam/library-inject.so - - - - ${sls}/library-inject.so"
+    ];
   };
 }
