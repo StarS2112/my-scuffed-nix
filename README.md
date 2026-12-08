@@ -1,8 +1,9 @@
 # my-scuffed-nix
-
+# heavily assisted ( 80% ) by claude
 My NixOS config and dotfiles: a flake with Home Manager, the Umbriel compositor and the Noctalia shell.
 
-<img width="1920" height="1080" alt="Desktop screenshot" src="https://github.com/user-attachments/assets/59bdbc53-b948-4a95-a79d-2df01b6da1af" />
+<img width="1913" height="1079" alt="image" src="https://github.com/user-attachments/assets/a9e068e8-b168-4b1f-9b59-e96a2e3368bf" />
+
 
 ## What's in it
 
