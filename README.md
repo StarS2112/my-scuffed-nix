@@ -1,5 +1,5 @@
 # my-scuffed-nix
-# heavily assisted ( 30% ) by [Claude Code](https://claude.com/claude-code)
+# Assisted ( 30% ) by [Claude Code](https://claude.com/claude-code)
 My NixOS config and dotfiles: a flake with Home Manager, the Umbriel compositor and the Noctalia shell.
 
 <img width="1913" height="1079" alt="image" src="https://github.com/user-attachments/assets/a9e068e8-b168-4b1f-9b59-e96a2e3368bf" />
