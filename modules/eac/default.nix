@@ -80,6 +80,11 @@ in
         "EFI/cachyos-eac/cachyos-eac-ca.der" = "${eac.signingKey}/cachyos-eac-ca.der";
       };
       environment.systemPackages = [ eac-boot eac-update ] ++ import ./epic-games.nix { inherit lib pkgs; };
+      dots.commands = {
+        eac-boot = "EAC boot entry: setup (firmware entry), status (what EAC checks)";
+        eac-update = "update the pinned EAC kernel; --check only shows versions; then rebuild";
+        epic-games = "start the Epic Games Launcher (also in the app menu)";
+      };
     }
 
     (lib.mkIf cfg.asDefault (lib.mkMerge [
