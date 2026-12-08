@@ -1,0 +1,15 @@
+{
+  "kernel": {
+    "pkgver": "7.3.7",
+    "pkgrel": "3",
+    "hash": "sha256-HwFpVfMGTW0ui8KSYP62ps7hXAXOqGVqk1t1kNNNTMM="
+  },
+  "systemdBoot": {
+    "version": "262.2_1-1",
+    "hash": "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY="
+  },
+  "signingKey": {
+    "version": "1-2",
+    "hash": "sha256-qnr47+0KwggYoPxCMiFQckI3arqzJJusQVJN3ztLxI0="
+  }
+}

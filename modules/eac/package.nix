@@ -2,8 +2,8 @@
 # EAC CA. Adapted from github:Afterlight0338/fortnite-nixos-claudified (NVIDIA parts removed: this
 # machine has an AMD GPU, and amdgpu ships inside the signed kernel package).
 #
-# To update: see "Updating the kernel" in README.md (bump pkgver/pkgrel, fix the hashes, and
-# re-extract kernel-config from the new vmlinuz).
+# Versions and hashes live in pins.json. To update them: `eac-update` (see "Updating the kernel"
+# in README.md), which also re-extracts kernel-config from the new image.
 {
   lib,
   pkgs,
@@ -13,9 +13,17 @@
   kmod,
 }:
 let
+  # CachyOS's mirror only keeps the current version of each package; superseded versions move to
+  # the archive. Trying both keeps this pin buildable after CachyOS moves on, so `update` (a new
+  # nixpkgs) never breaks it. The hashes make sure both places serve the identical, signed file.
   mirror = "https://mirror.cachyos.org/repo/x86_64/cachyos";
-  pkgver = "7.3.7";
-  pkgrel = "2";
+  archive = "https://archive.cachyos.org/archive/cachyos";
+  cachyosUrls = file: [
+    "${mirror}/${file}"
+    "${archive}/${file}"
+  ];
+  pins = lib.importJSON ./pins.json;
+  inherit (pins.kernel) pkgver pkgrel;
 
   kernel = import ./kernel.nix {
     inherit lib stdenvNoCC fetchurl zstd kmod;
@@ -23,17 +31,17 @@ let
       pkgname = "linux-cachyos-eac";
       inherit pkgver pkgrel;
       modDirVersion = "${pkgver}-${pkgrel}-cachyos-eac";
-      url = "${mirror}/linux-cachyos-eac-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst";
-      hash = "sha256-F0tSYYjsobYz0JxiVoXHLpS7inQElZCSAFJGyK2CUT8=";
+      urls = cachyosUrls "linux-cachyos-eac-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst";
+      inherit (pins.kernel) hash;
     };
   };
 
   # cachyos-eac-ca.crt (PEM, for sbverify) and cachyos-eac-ca.der (for the BIOS "append db" dialog)
   signingKey = stdenvNoCC.mkDerivation {
-    name = "cachyos-eac-signing-key-1-2";
+    name = "cachyos-eac-signing-key-${pins.signingKey.version}";
     src = fetchurl {
-      url = "${mirror}/cachyos-eac-signing-key-1-2-any.pkg.tar.zst";
-      hash = "sha256-qnr47+0KwggYoPxCMiFQckI3arqzJJusQVJN3ztLxI0=";
+      urls = cachyosUrls "cachyos-eac-signing-key-${pins.signingKey.version}-any.pkg.tar.zst";
+      inherit (pins.signingKey) hash;
     };
     nativeBuildInputs = [ zstd ];
     unpackPhase = ''tar --zstd -xf "$src"'';
@@ -46,10 +54,10 @@ let
   # The CachyOS-signed systemd-boot, byte for byte. Copied to the ESP as
   # EFI/cachyos-eac/systemd-bootx64.efi by boot.loader.systemd-boot.extraFiles.
   systemdBootSigned = stdenvNoCC.mkDerivation {
-    name = "systemd-boot-cachyos-signed-262.2_1-1";
+    name = "systemd-boot-cachyos-signed-${pins.systemdBoot.version}";
     src = fetchurl {
-      url = "${mirror}/systemd-boot-cachyos-signed-262.2_1-1-x86_64.pkg.tar.zst";
-      hash = "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY=";
+      urls = cachyosUrls "systemd-boot-cachyos-signed-${pins.systemdBoot.version}-x86_64.pkg.tar.zst";
+      inherit (pins.systemdBoot) hash;
     };
     nativeBuildInputs = [ zstd ];
     dontFixup = true;

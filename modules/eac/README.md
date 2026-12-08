@@ -13,7 +13,9 @@ all of its NVIDIA parts were dropped. `amdgpu` is in the signed kernel package.
 | File | What |
 | :--- | :--- |
 | `default.nix` | The module: the `eac.asDefault` option, kernel + EAC kernel settings, files on the ESP |
-| `package.nix` | Fetches the signed kernel, the signed systemd-boot and the CachyOS EAC CA (pinned versions + hashes) |
+| `package.nix` | Fetches the signed kernel, the signed systemd-boot and the CachyOS EAC CA (mirror, archive fallback) |
+| `pins.json` | Their pinned versions and hashes (written by `eac-update`) |
+| `eac-update.py` | The `eac-update` command |
 | `kernel.nix` | Presents the prebuilt kernel to NixOS without rebuilding or re-signing it |
 | `kernel-config` | The kernel's own config, extracted from the signed image |
 | `eac-boot.nix` | The `eac-boot` command (`setup`, `status`, and `boot`/`cancel` for the specialisation mode) |
@@ -54,14 +56,25 @@ installs its service and asks for the password. See `epic-games.nix` for why it 
 
 ## Updating the kernel
 
-CachyOS removes old versions from its mirror, so a rebuild that needs to re-download the kernel
-fails once a new one is out. The kernel, the systemd-boot and the CA are all pinned in `package.nix`:
+The kernel, the signed systemd-boot and the CA package are pinned in `pins.json` (versions +
+hashes). `update` (a new nixpkgs) never changes them, and they stay buildable after CachyOS moves
+on: `package.nix` downloads from CachyOS's mirror and falls back to its archive
+(`archive.cachyos.org`), and the hashes guarantee it's the identical file either way.
 
-1. Find the current versions: `curl -s https://mirror.cachyos.org/repo/x86_64/cachyos/ | grep -oE 'linux-cachyos-eac-[0-9][^"]*x86_64\.pkg\.tar\.zst' | sort -u`
-2. Set `pkgver` / `pkgrel`, and replace each changed `hash` with the one from
-   `nix store prefetch-file <url>`.
-3. Re-extract `kernel-config` from the new `vmlinuz` (the kernel's `scripts/extract-ikconfig`).
-4. Rebuild, reboot, `eac-boot status`.
+To move to CachyOS's current EAC kernel, when you want to (e.g. for security fixes):
+
+```sh
+eac-update --check   # show pinned vs. available versions, change nothing
+eac-update           # update pins.json + kernel-config, then test-build (no switch)
+rebuild              # then reboot and run `eac-boot status`
+```
+
+`eac-update` downloads the new packages, checks that the kernel and systemd-boot are signed by the
+CachyOS EAC CA, re-extracts `kernel-config` from the new image, and test-builds the system. It stops
+without changing anything if a signature is wrong, or if CachyOS switched to a new CA certificate
+(that one would first have to be appended to the BIOS db). If the test build fails, `pins.json` and
+`kernel-config` are restored. To undo a successful update before rebuilding:
+`git checkout -- modules/eac/pins.json modules/eac/kernel-config`.
 
 Only use CachyOS's files as they are. Anything that re-signs or rebuilds the kernel or the bootloader
 (sbctl hooks, lanzaboote, `boot.kernelPatches`, extra kernel modules) breaks EAC.

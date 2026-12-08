@@ -28,7 +28,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   version = meta.pkgver;
 
   src = fetchurl {
-    inherit (meta) url hash;
+    inherit (meta) urls hash;
   };
 
   nativeBuildInputs = [

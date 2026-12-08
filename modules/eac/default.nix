@@ -17,6 +17,14 @@ let
     inherit (cfg) asDefault;
   };
 
+  # `eac-update [--check]`: bump pins.json + kernel-config to CachyOS's current EAC packages
+  # (signatures checked, test build, rolled back on failure). Uses the system's nix.
+  eac-update = pkgs.writeShellApplication {
+    name = "eac-update";
+    runtimeInputs = with pkgs; [ python3 curl zstd gnutar sbsigntool coreutils ];
+    text = ''exec python3 -I ${./eac-update.py} "$@"'';
+  };
+
   # What EAC checks: CachyOS's signed kernel + these kernel settings.
   eacSettings = {
     boot.kernelPackages = lib.mkForce eac.linuxPackages;
@@ -71,7 +79,7 @@ in
         "EFI/cachyos-eac/systemd-bootx64.efi" = "${eac.systemdBootSigned}/systemd-bootx64.efi";
         "EFI/cachyos-eac/cachyos-eac-ca.der" = "${eac.signingKey}/cachyos-eac-ca.der";
       };
-      environment.systemPackages = [ eac-boot ] ++ import ./epic-games.nix { inherit lib pkgs; };
+      environment.systemPackages = [ eac-boot eac-update ] ++ import ./epic-games.nix { inherit lib pkgs; };
     }
 
     (lib.mkIf cfg.asDefault (lib.mkMerge [
