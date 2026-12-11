@@ -51,7 +51,11 @@ let
       shentsize, shnum = struct.unpack_from("<HH", h, 0x3a)
       print(shoff + shentsize * shnum)' "$img")
 
-      tmp=''${TMPDIR:-/tmp}
+      # Temp folder on the same mount as ~/Downloads: the self-updater first moves the current
+      # AppImage into $TMPDIR, and /tmp is a separate mount inside steam-run ("cross-device link").
+      tmp="''${XDG_CACHE_HOME:-$HOME/.cache}/epic-games/tmp"
+      mkdir -p "$tmp"
+      export TMPDIR="$tmp"
       mnt=$(mktemp -d "$tmp/.mount_EpicGa.XXXXXX")
       # NixOS's setuid fusermount3 (the plain fuse3 package's copy cannot unmount).
       fum=/run/wrappers/bin/fusermount3
