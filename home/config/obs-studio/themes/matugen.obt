@@ -9,11 +9,11 @@
     /* --- MATUGEN COLOR MAPPING --- */
 
     /* Primary Accents (Blue mapping) */
-    --blue1: #ffdbd1;
-    --blue2: #e76c46;
-    --blue3: #ffb59f;
-    --blue4: #170200;
-    --blue5: #5f1600;
+    --blue1: #ffdad5;
+    --blue2: #b23024;
+    --blue3: #ffb4a9;
+    --blue4: #ffd1ca;
+    --blue5: #690001;
 
     /* Error / Danger (Red mapping) */
     --red1: #E85E75;
@@ -23,26 +23,26 @@
     --red5: #7D1224;
 
     /* Secondary Accents (Pink mapping -> Secondary) */
-    --pink1: #ffdbd1;
-    --pink2: #6c3829;
-    --pink3: #ffb59f;
-    --pink4: #eca48e;
+    --pink1: #ffdad5;
+    --pink2: #753229;
+    --pink3: #ffb4a9;
+    --pink4: #f99d8f;
     /* ИСПРАВЛЕНО: inverse_secondary -> on_secondary (это темный цвет в темной теме) */
-    --pink5: #512315;
+    --pink5: #581c15;
 
     /* Tertiary Accents (Teal mapping -> Tertiary) */
-    --teal1: #ffe174;
-    --teal2: #c5a93c;
-    --teal3: #e2c555;
-    --teal4: #4c3e00;
+    --teal1: #ffdeae;
+    --teal2: #815800;
+    --teal3: #f4bd64;
+    --teal4: #ffd494;
     /* ИСПРАВЛЕНО: inverse_tertiary -> on_tertiary */
-    --teal5: #3b2f00;
+    --teal5: #432c00;
 
     /* Purple mapping */
     --purple1: #997FDC;
-    --purple2: #ffb59f;
-    --purple3: #ffb59f;
-    --purple4: #eca48e;
+    --purple2: #ffb4a9;
+    --purple3: #ffb4a9;
+    --purple4: #f99d8f;
     --purple5: #3D2380;
 
     /* Green & Yellow (Static) */
@@ -59,23 +59,23 @@
     --yellow5: #6E520D;
 
     /* Neutrals / Greys (Surface Mapping) */
-    --grey1: #a68b83;
-    --grey2: #57423c;
-    --grey3: #3f322e;
-    --grey4: #342724;
-    --grey5: #291d1a;
-    --grey6: #1b110e;
-    --grey7: #1b110e;
+    --grey1: #a88a85;
+    --grey2: #59413d;
+    --grey3: #41312f;
+    --grey4: #352624;
+    --grey5: #2a1c1a;
+    --grey6: #1d100e;
+    --grey7: #1d100e;
     --grey8: #000000;
 
     /* Text */
-    --white1: #f4ded8;
-    --white2: #dec0b7;
-    --white3: #dec0b7;
+    --white1: #f6ddd9;
+    --white2: #e1bfba;
+    --white3: #e1bfba;
     --white4: #C2C2C2;
     --white5: #ADADAD;
 
-    --black1: #f4ded8;
+    --black1: #f6ddd9;
     --black2: #1F1F1F;
     --black3: #333333;
     --black4: #474747;
@@ -101,7 +101,7 @@
 
     --text_disabled: var(--text_muted);
     --text_inactive: var(--white2);
-    --text_on_primary: #5f1600;
+    --text_on_primary: #690001;
 
     /* Layout */
     --font_base_value: var(--obsFontScale);
@@ -1760,27 +1760,39 @@ QGroupBox::indicator {
 
 QCheckBox::indicator:unchecked,
 QGroupBox::indicator:unchecked,
-
+QTableView::indicator:unchecked {
+    image: url(theme:Yami/checkbox_unchecked.svg);
+}
 
 QCheckBox::indicator:unchecked:hover,
 QGroupBox::indicator:unchecked:hover,
-
+QTableView::indicator:unchecked:hover {
+    image: url(theme:Yami/checkbox_unchecked_focus.svg);
+}
 
 QCheckBox::indicator:checked,
 QGroupBox::indicator:checked,
-
+QTableView::indicator:checked {
+    image: url(theme:Yami/checkbox_checked.svg);
+}
 
 QCheckBox::indicator:checked:hover,
 QGroupBox::indicator:checked:hover,
-
+QTableView::indicator:checked:hover {
+    image: url(theme:Yami/checkbox_checked_focus.svg);
+}
 
 QCheckBox::indicator:checked:disabled,
 QGroupBox::indicator:checked:disabled,
-
+QTableView::indicator:checked:disabled {
+    image: url(theme:Yami/checkbox_checked_disabled.svg);
+}
 
 QCheckBox::indicator:unchecked:disabled,
 QGroupBox::indicator:unchecked:disabled,
-
+QTableView::indicator:unchecked:disabled {
+    image: url(theme:Yami/checkbox_unchecked_disabled.svg);
+}
 
 /* Icon Checkboxes */
 .checkbox-icon {
