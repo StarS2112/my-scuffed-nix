@@ -12,5 +12,6 @@
     ./disks.nix
     ./dev.nix
     ./downloads.nix
+    ./art.nix
   ];
 }

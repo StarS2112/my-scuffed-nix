@@ -28,6 +28,7 @@
     disks.enable = true;       # Partition Manager, Filelight, GSmartControl, smartd
     dev.enable = true;         # Claude Code, Python
     downloads.enable = true;   # qBittorrent
+    art.enable = true;         # Krita
   };
 
   # Fortnite / Easy Anti-Cheat (modules/eac/README.md).
