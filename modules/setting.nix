@@ -4,7 +4,8 @@
   nix.gc = {
     automatic = true;
     dates = "weekly"; # or any schedule you prefer
-    options = "--max-old-generations 2"; # Keep 2 old + 1 current = 3 total
+    # nix-collect-garbage has no "keep N" option; delete generations older than a week instead.
+    options = "--delete-older-than 7d";
   };
 
   nix.settings.trusted-users = [ "root" username ];
