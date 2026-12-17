@@ -5,5 +5,6 @@
     ./tablet.nix
     ./mouse.nix
     ./chromium-amd-fix.nix
+    ./windows.nix
   ];
 }
