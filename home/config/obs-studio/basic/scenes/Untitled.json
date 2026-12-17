@@ -1,7 +1,7 @@
 {
     "name": "Untitled",
     "DesktopAudioDevice1": {
-        "prev_ver": 537001986,
+        "prev_ver": 553648131,
         "name": "Desktop Audio",
         "uuid": "a0710600-1c03-490f-b0bf-6bad1683edda",
         "id": "pulse_output_capture",
@@ -23,16 +23,19 @@
         "hotkeys": {
             "libobs.mute": [],
             "libobs.unmute": [],
+            "libobs.monitor-on": [],
+            "libobs.monitor-off": [],
             "libobs.push-to-mute": [],
             "libobs.push-to-talk": []
         },
         "deinterlace_mode": 0,
         "deinterlace_field_order": 0,
         "monitoring_type": 0,
+        "monitoring_enabled": false,
         "private_settings": {}
     },
     "AuxAudioDevice1": {
-        "prev_ver": 537001986,
+        "prev_ver": 553648131,
         "name": "Mic/Aux",
         "uuid": "bdb53369-cbb1-495f-847f-c2b44009e6e0",
         "id": "pulse_input_capture",
@@ -54,33 +57,36 @@
         "hotkeys": {
             "libobs.mute": [],
             "libobs.unmute": [],
+            "libobs.monitor-on": [],
+            "libobs.monitor-off": [],
             "libobs.push-to-mute": [],
             "libobs.push-to-talk": []
         },
         "deinterlace_mode": 0,
         "deinterlace_field_order": 0,
         "monitoring_type": 0,
+        "monitoring_enabled": false,
         "private_settings": {}
     },
     "sources": [
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Video Capture Device (V4L2)",
             "uuid": "5fb7f1fb-ad4d-4cec-9e98-738d6df673d1",
             "id": "v4l2_input",
             "versioned_id": "v4l2_input",
             "settings": {
-                "device_id": "/dev/video1",
-                "input": 0,
-                "pixelformat": 1196444237,
-                "resolution": 8246337209400,
+                "device_id": "/dev/video0",
                 "Brightness": 2,
                 "Contrast": 14,
                 "Saturation": 20,
                 "Gamma": 4,
                 "Gain": 41,
                 "White Balance Temperature": 3,
-                "Auto Exposure": 1
+                "Auto Exposure": 1,
+                "input": 0,
+                "pixelformat": 1196444237,
+                "resolution": 8246337209400
             },
             "mixers": 0,
             "sync": 0,
@@ -97,10 +103,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Browser",
             "uuid": "32a714e9-6d9b-498d-a82d-a2fdf1ff742b",
             "id": "browser_source",
@@ -126,6 +133,8 @@
             "hotkeys": {
                 "libobs.mute": [],
                 "libobs.unmute": [],
+                "libobs.monitor-on": [],
+                "libobs.monitor-off": [],
                 "libobs.push-to-mute": [],
                 "libobs.push-to-talk": [],
                 "ObsBrowser.Refresh": []
@@ -133,10 +142,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Browser 2",
             "uuid": "4997bbc1-a10c-4ad6-91f0-1fcbc8b9e1d6",
             "id": "browser_source",
@@ -158,6 +168,8 @@
             "hotkeys": {
                 "libobs.mute": [],
                 "libobs.unmute": [],
+                "libobs.monitor-on": [],
+                "libobs.monitor-off": [],
                 "libobs.push-to-mute": [],
                 "libobs.push-to-talk": [],
                 "ObsBrowser.Refresh": []
@@ -165,10 +177,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Browser 3",
             "uuid": "096ab6e3-db98-4f5d-a9a9-8e96f7521358",
             "id": "browser_source",
@@ -190,6 +203,8 @@
             "hotkeys": {
                 "libobs.mute": [],
                 "libobs.unmute": [],
+                "libobs.monitor-on": [],
+                "libobs.monitor-off": [],
                 "libobs.push-to-mute": [],
                 "libobs.push-to-talk": [],
                 "ObsBrowser.Refresh": []
@@ -197,10 +212,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {},
             "filters": [
                 {
-                    "prev_ver": 537001986,
+                    "prev_ver": 553648131,
                     "name": "Background Removal",
                     "uuid": "24f84ad7-7ff5-4df0-8843-fab4ff9c9c3f",
                     "id": "background_removal",
@@ -228,10 +244,11 @@
                     "deinterlace_mode": 0,
                     "deinterlace_field_order": 0,
                     "monitoring_type": 0,
+                    "monitoring_enabled": false,
                     "private_settings": {}
                 },
                 {
-                    "prev_ver": 537001986,
+                    "prev_ver": 553648131,
                     "name": "Chroma Key",
                     "uuid": "100924c9-e6af-4c8b-a55b-1680766c3abd",
                     "id": "chroma_key_filter",
@@ -254,12 +271,13 @@
                     "deinterlace_mode": 0,
                     "deinterlace_field_order": 0,
                     "monitoring_type": 0,
+                    "monitoring_enabled": false,
                     "private_settings": {}
                 }
             ]
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Text (FreeType 2)",
             "uuid": "63980a28-8285-4900-b46d-d31f6b575e57",
             "id": "text_ft2_source",
@@ -283,10 +301,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Screen Capture (PipeWire)",
             "uuid": "3a4bc704-edf9-492b-bf5a-929b995ccfe1",
             "id": "pipewire-screen-capture-source",
@@ -309,10 +328,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Image",
             "uuid": "850ef57c-51af-4536-a3ba-ba7af49902db",
             "id": "image_source",
@@ -335,10 +355,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Text (FreeType 2) 2",
             "uuid": "8ef045b3-e727-4e56-bb89-d8381414f497",
             "id": "text_ft2_source",
@@ -361,10 +382,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Browser 4",
             "uuid": "2fd885ce-036d-46ad-b957-7cfedb8d5fc3",
             "id": "browser_source",
@@ -388,6 +410,8 @@
             "hotkeys": {
                 "libobs.mute": [],
                 "libobs.unmute": [],
+                "libobs.monitor-on": [],
+                "libobs.monitor-off": [],
                 "libobs.push-to-mute": [],
                 "libobs.push-to-talk": [],
                 "ObsBrowser.Refresh": []
@@ -395,10 +419,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Browser 5",
             "uuid": "6cf8d65e-e58a-4747-8e7c-d1a89cb4af77",
             "id": "browser_source",
@@ -422,6 +447,8 @@
             "hotkeys": {
                 "libobs.mute": [],
                 "libobs.unmute": [],
+                "libobs.monitor-on": [],
+                "libobs.monitor-off": [],
                 "libobs.push-to-mute": [],
                 "libobs.push-to-talk": [],
                 "ObsBrowser.Refresh": []
@@ -429,10 +456,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Text (FreeType 2) 3",
             "uuid": "c570b8ee-be18-4520-ad4b-737f17eb521d",
             "id": "text_ft2_source",
@@ -461,10 +489,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Browser 6",
             "uuid": "8462d4c3-2115-422e-aeec-c6e5652f115f",
             "id": "browser_source",
@@ -486,6 +515,8 @@
             "hotkeys": {
                 "libobs.mute": [],
                 "libobs.unmute": [],
+                "libobs.monitor-on": [],
+                "libobs.monitor-off": [],
                 "libobs.push-to-mute": [],
                 "libobs.push-to-talk": [],
                 "ObsBrowser.Refresh": []
@@ -493,10 +524,11 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Scene",
             "uuid": "87c833dc-96e5-4131-904d-cff5b7003950",
             "id": "scene",
@@ -728,7 +760,7 @@
                     {
                         "name": "Browser 2",
                         "source_uuid": "4997bbc1-a10c-4ad6-91f0-1fcbc8b9e1d6",
-                        "visible": true,
+                        "visible": false,
                         "locked": false,
                         "rot": 0.0,
                         "scale_ref": {
@@ -961,17 +993,17 @@
                         "bounds_crop": false,
                         "crop_left": 0,
                         "crop_top": 4,
-                        "crop_right": 188,
+                        "crop_right": 0,
                         "crop_bottom": 378,
                         "id": 33,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 1584.0,
-                            "y": 330.0
+                            "x": 1439.0,
+                            "y": 328.0
                         },
                         "pos_rel": {
-                            "x": 1.1555556058883667,
-                            "y": -0.3888888955116272
+                            "x": 0.8870370388031006,
+                            "y": -0.3925926089286804
                         },
                         "scale": {
                             "x": 1.076923131942749,
@@ -1151,11 +1183,12 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Scene 2",
             "uuid": "7cef2a67-1ad6-4e4c-90b5-b7943520af63",
             "id": "scene",
@@ -1182,11 +1215,12 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Scene 3",
             "uuid": "9c6d1bfe-8e65-4681-981f-e3e90a666a9f",
             "id": "scene",
@@ -1670,11 +1704,12 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
             "private_settings": {}
         },
         {
-            "prev_ver": 537001986,
+            "prev_ver": 553648131,
             "name": "Scene 4",
             "uuid": "d7ca9fd1-d259-4cb3-8f7f-b4c29d4d749f",
             "id": "scene",
@@ -2329,6 +2364,7 @@
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
             "monitoring_type": 0,
+            "monitoring_enabled": false,
             "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
             "private_settings": {}
         }
