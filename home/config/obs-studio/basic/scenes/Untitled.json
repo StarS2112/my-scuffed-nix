@@ -311,7 +311,7 @@
             "id": "pipewire-screen-capture-source",
             "versioned_id": "pipewire-screen-capture-source",
             "settings": {
-                "RestoreToken": "9du7rYHtDLT4dfN2SSoFGw"
+                "RestoreToken": "BJkvkaoZkBXs3KoOKLeb8g"
             },
             "mixers": 0,
             "sync": 0,
@@ -529,12 +529,37 @@
         },
         {
             "prev_ver": 553648131,
+            "name": "Video Capture Device (V4L2) 2",
+            "uuid": "1254860a-a0a8-4fd1-a75a-73d90532afe9",
+            "id": "v4l2_input",
+            "versioned_id": "v4l2_input",
+            "settings": {},
+            "mixers": 0,
+            "sync": 0,
+            "flags": 0,
+            "volume": 1.0,
+            "balance": 0.5,
+            "enabled": true,
+            "muted": false,
+            "push-to-mute": false,
+            "push-to-mute-delay": 0,
+            "push-to-talk": false,
+            "push-to-talk-delay": 0,
+            "hotkeys": {},
+            "deinterlace_mode": 0,
+            "deinterlace_field_order": 0,
+            "monitoring_type": 0,
+            "monitoring_enabled": false,
+            "private_settings": {}
+        },
+        {
+            "prev_ver": 553648131,
             "name": "Scene",
             "uuid": "87c833dc-96e5-4131-904d-cff5b7003950",
             "id": "scene",
             "versioned_id": "scene",
             "settings": {
-                "id_counter": 36,
+                "id_counter": 42,
                 "custom_size": false,
                 "items": [
                     {
@@ -661,27 +686,27 @@
                         "bounds_type": 0,
                         "bounds_align": 0,
                         "bounds_crop": false,
-                        "crop_left": 0,
-                        "crop_top": 0,
-                        "crop_right": 0,
-                        "crop_bottom": 0,
+                        "crop_left": 90,
+                        "crop_top": 84,
+                        "crop_right": 812,
+                        "crop_bottom": 285,
                         "id": 19,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 595.0,
-                            "y": 1080.0
+                            "x": 871.0,
+                            "y": 1171.0
                         },
                         "pos_rel": {
-                            "x": -0.6759259104728699,
-                            "y": 1.0
+                            "x": -0.1648148149251938,
+                            "y": 1.1685185432434082
                         },
                         "scale": {
-                            "x": 0.3098958432674408,
-                            "y": 0.31018519401550293
+                            "x": 1.0864440202713013,
+                            "y": 1.0857946872711182
                         },
                         "scale_rel": {
-                            "x": 0.3098958432674408,
-                            "y": 0.31018519401550293
+                            "x": 1.0864440202713013,
+                            "y": 1.0857946872711182
                         },
                         "bounds": {
                             "x": 0.0,
@@ -1141,6 +1166,61 @@
                             "duration": 300
                         },
                         "private_settings": {}
+                    },
+                    {
+                        "name": "Video Capture Device (V4L2) 2",
+                        "source_uuid": "1254860a-a0a8-4fd1-a75a-73d90532afe9",
+                        "visible": true,
+                        "locked": false,
+                        "rot": 0.0,
+                        "scale_ref": {
+                            "x": 1920.0,
+                            "y": 1080.0
+                        },
+                        "align": 5,
+                        "bounds_type": 0,
+                        "bounds_align": 0,
+                        "bounds_crop": false,
+                        "crop_left": 0,
+                        "crop_top": 0,
+                        "crop_right": 0,
+                        "crop_bottom": 0,
+                        "id": 42,
+                        "group_item_backup": false,
+                        "pos": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "pos_rel": {
+                            "x": -1.7777777910232544,
+                            "y": -1.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                        },
+                        "scale_rel": {
+                            "x": 1.0,
+                            "y": 1.0
+                        },
+                        "bounds": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "bounds_rel": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "scale_filter": "disable",
+                        "blend_method": "default",
+                        "blend_type": "normal",
+                        "show_transition": {
+                            "duration": 300
+                        },
+                        "hide_transition": {
+                            "duration": 300
+                        },
+                        "private_settings": {}
                     }
                 ]
             },
@@ -1178,7 +1258,9 @@
                 "libobs.show_scene_item.34": [],
                 "libobs.hide_scene_item.34": [],
                 "libobs.show_scene_item.36": [],
-                "libobs.hide_scene_item.36": []
+                "libobs.hide_scene_item.36": [],
+                "libobs.show_scene_item.42": [],
+                "libobs.hide_scene_item.42": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
