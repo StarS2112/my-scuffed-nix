@@ -29,6 +29,7 @@
     dev.enable = true;         # Claude Code, Python
     downloads.enable = true;   # qBittorrent
     art.enable = true;         # Krita
+    music.enable = true;       # LMMS
   };
 
   # Fortnite / Easy Anti-Cheat (modules/eac/README.md).

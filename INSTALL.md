@@ -80,6 +80,7 @@ off unless switched on):
 | `dots.dev.enable` | Claude Code, Python |
 | `dots.downloads.enable` | qBittorrent |
 | `dots.art.enable` | Krita |
+| `dots.music.enable` | LMMS |
 | `eac.enable` | Fortnite / Easy Anti-Cheat: CachyOS's signed EAC kernel, `eac-boot`, the Epic Games Launcher wrapper and a Fortnite menu entry. See below |
 
 The groups live in `modules/apps/`, one small file each, so they are easy to read or change.

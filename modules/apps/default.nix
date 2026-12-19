@@ -13,5 +13,6 @@
     ./dev.nix
     ./downloads.nix
     ./art.nix
+    ./music.nix
   ];
 }
