@@ -161,9 +161,13 @@ switch):
 | :--- | :--- |
 | `rebuild` | `git add .` + rebuild and switch |
 | `rebuild-force` | Rebuild and switch without the `git add` |
-| `update` | Update all flake inputs (`flake.lock`). Run `rebuild` afterwards |
+| `update` | Update all flake inputs (`flake.lock`), except the pinned EAC kernel. Run `rebuild` afterwards |
 | `edit-conf` / `edit-flake` / `edit-home` | Open those files in Kate |
 | `pull-conf` / `push-conf` | `git pull` / commit + `git push` to `origin master` |
+| `cmds` | List every alias and command this config adds |
+
+Commands from the optional parts: `eac-boot`, `eac-update` and `epic-games` (with `eac.enable`),
+`reboot-windows` (with `dots.windows.enable`).
 
 Files in `home/config/` are symlinked straight into `~/.config` (out-of-store symlinks), so edits
 there take effect right away, no rebuild needed. Apps also write back into them, which shows up
