@@ -533,7 +533,11 @@
             "uuid": "1254860a-a0a8-4fd1-a75a-73d90532afe9",
             "id": "v4l2_input",
             "versioned_id": "v4l2_input",
-            "settings": {},
+            "settings": {
+                "device_id": "/dev/video2",
+                "input": 0,
+                "pixelformat": 1196444237
+            },
             "mixers": 0,
             "sync": 0,
             "flags": 0,
@@ -584,11 +588,11 @@
                         "group_item_backup": false,
                         "pos": {
                             "x": 0.0,
-                            "y": -200.0
+                            "y": -196.0
                         },
                         "pos_rel": {
                             "x": -1.7777777910232544,
-                            "y": -1.3703703880310059
+                            "y": -1.3629629611968994
                         },
                         "scale": {
                             "x": 2.452500104904175,
@@ -673,6 +677,61 @@
                         "private_settings": {}
                     },
                     {
+                        "name": "Video Capture Device (V4L2) 2",
+                        "source_uuid": "1254860a-a0a8-4fd1-a75a-73d90532afe9",
+                        "visible": true,
+                        "locked": false,
+                        "rot": 0.0,
+                        "scale_ref": {
+                            "x": 1920.0,
+                            "y": 1080.0
+                        },
+                        "align": 5,
+                        "bounds_type": 0,
+                        "bounds_align": 0,
+                        "bounds_crop": false,
+                        "crop_left": 0,
+                        "crop_top": 0,
+                        "crop_right": 0,
+                        "crop_bottom": 0,
+                        "id": 42,
+                        "group_item_backup": false,
+                        "pos": {
+                            "x": 0.0,
+                            "y": 677.0
+                        },
+                        "pos_rel": {
+                            "x": -1.7777777910232544,
+                            "y": 0.2537037134170532
+                        },
+                        "scale": {
+                            "x": 0.3734374940395355,
+                            "y": 0.3731481432914734
+                        },
+                        "scale_rel": {
+                            "x": 0.3734374940395355,
+                            "y": 0.3731481432914734
+                        },
+                        "bounds": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "bounds_rel": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "scale_filter": "disable",
+                        "blend_method": "default",
+                        "blend_type": "normal",
+                        "show_transition": {
+                            "duration": 300
+                        },
+                        "hide_transition": {
+                            "duration": 300
+                        },
+                        "private_settings": {}
+                    },
+                    {
                         "name": "Video Capture Device (V4L2)",
                         "source_uuid": "5fb7f1fb-ad4d-4cec-9e98-738d6df673d1",
                         "visible": true,
@@ -686,27 +745,27 @@
                         "bounds_type": 0,
                         "bounds_align": 0,
                         "bounds_crop": false,
-                        "crop_left": 90,
-                        "crop_top": 84,
-                        "crop_right": 812,
-                        "crop_bottom": 285,
+                        "crop_left": 0,
+                        "crop_top": 0,
+                        "crop_right": 0,
+                        "crop_bottom": 0,
                         "id": 19,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 871.0,
-                            "y": 1171.0
+                            "x": 426.0,
+                            "y": 660.0
                         },
                         "pos_rel": {
-                            "x": -0.1648148149251938,
-                            "y": 1.1685185432434082
+                            "x": -0.9888888597488403,
+                            "y": 0.2222222089767456
                         },
                         "scale": {
-                            "x": 1.0864440202713013,
-                            "y": 1.0857946872711182
+                            "x": 0.22187499701976776,
+                            "y": 0.2222222238779068
                         },
                         "scale_rel": {
-                            "x": 1.0864440202713013,
-                            "y": 1.0857946872711182
+                            "x": 0.22187499701976776,
+                            "y": 0.2222222238779068
                         },
                         "bounds": {
                             "x": 0.0,
@@ -895,7 +954,7 @@
                     {
                         "name": "Image",
                         "source_uuid": "850ef57c-51af-4536-a3ba-ba7af49902db",
-                        "visible": false,
+                        "visible": true,
                         "locked": false,
                         "rot": 0.0,
                         "scale_ref": {
@@ -913,20 +972,20 @@
                         "id": 30,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 26.0,
-                            "y": 47.0
+                            "x": 1.0,
+                            "y": 679.0
                         },
                         "pos_rel": {
-                            "x": -1.729629635810852,
-                            "y": -0.9129629731178284
+                            "x": -1.775925874710083,
+                            "y": 0.25740742683410645
                         },
                         "scale": {
-                            "x": 0.5166666507720947,
-                            "y": 0.5166666507720947
+                            "x": 0.38499999046325684,
+                            "y": 0.351666659116745
                         },
                         "scale_rel": {
-                            "x": 0.5166666507720947,
-                            "y": 0.5166666507720947
+                            "x": 0.38499999046325684,
+                            "y": 0.351666659116745
                         },
                         "bounds": {
                             "x": 0.0,
@@ -1166,61 +1225,6 @@
                             "duration": 300
                         },
                         "private_settings": {}
-                    },
-                    {
-                        "name": "Video Capture Device (V4L2) 2",
-                        "source_uuid": "1254860a-a0a8-4fd1-a75a-73d90532afe9",
-                        "visible": true,
-                        "locked": false,
-                        "rot": 0.0,
-                        "scale_ref": {
-                            "x": 1920.0,
-                            "y": 1080.0
-                        },
-                        "align": 5,
-                        "bounds_type": 0,
-                        "bounds_align": 0,
-                        "bounds_crop": false,
-                        "crop_left": 0,
-                        "crop_top": 0,
-                        "crop_right": 0,
-                        "crop_bottom": 0,
-                        "id": 42,
-                        "group_item_backup": false,
-                        "pos": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "pos_rel": {
-                            "x": -1.7777777910232544,
-                            "y": -1.0
-                        },
-                        "scale": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "scale_rel": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "bounds": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "bounds_rel": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "scale_filter": "disable",
-                        "blend_method": "default",
-                        "blend_type": "normal",
-                        "show_transition": {
-                            "duration": 300
-                        },
-                        "hide_transition": {
-                            "duration": 300
-                        },
-                        "private_settings": {}
                     }
                 ]
             },
@@ -1241,6 +1245,8 @@
                 "libobs.hide_scene_item.24": [],
                 "libobs.show_scene_item.29": [],
                 "libobs.hide_scene_item.29": [],
+                "libobs.show_scene_item.42": [],
+                "libobs.hide_scene_item.42": [],
                 "libobs.show_scene_item.19": [],
                 "libobs.hide_scene_item.19": [],
                 "libobs.show_scene_item.20": [],
@@ -1258,9 +1264,7 @@
                 "libobs.show_scene_item.34": [],
                 "libobs.hide_scene_item.34": [],
                 "libobs.show_scene_item.36": [],
-                "libobs.hide_scene_item.36": [],
-                "libobs.show_scene_item.42": [],
-                "libobs.hide_scene_item.42": []
+                "libobs.hide_scene_item.36": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
