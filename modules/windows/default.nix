@@ -35,6 +35,20 @@ let
     '';
   };
 
+  # The menu entry asks first: the launcher's Recent tab puts the last-used app on top,
+  # pre-selected, so one stray Enter/click would restart the PC. Cancel is the default button.
+  confirm = pkgs.writeShellApplication {
+    name = "reboot-windows-confirm";
+    runtimeInputs = [ pkgs.zenity ];
+    text = ''
+      zenity --question --default-cancel --icon=reboot-windows \
+        --title="Reboot to Windows" --ok-label="Restart into Windows" --cancel-label="Cancel" \
+        --text="Restart into Windows now?\nUnsaved work in open apps will be lost." \
+        || exit 0
+      exec ${reboot-windows}/bin/reboot-windows
+    '';
+  };
+
   # Restart arrow around a four-pane window (reboot-windows.svg, made for this config).
   icon = pkgs.runCommand "reboot-windows-icon" { } ''
     install -Dm644 ${./reboot-windows.svg} $out/share/icons/hicolor/scalable/apps/reboot-windows.svg
@@ -44,7 +58,7 @@ let
     name = "reboot-windows";
     desktopName = "Reboot to Windows";
     comment = "Restart once into Windows; the next restart returns to NixOS";
-    exec = "reboot-windows";
+    exec = "reboot-windows-confirm";
     icon = "reboot-windows";
     categories = [ "System" ];
   };
@@ -53,7 +67,7 @@ in
   options.dots.windows.enable = lib.mkEnableOption "\"Reboot to Windows\" (Windows on another drive)";
 
   config = lib.mkIf config.dots.windows.enable {
-    environment.systemPackages = [ reboot-windows desktopItem icon ];
+    environment.systemPackages = [ reboot-windows confirm desktopItem icon ];
     dots.commands = [ "reboot-windows" ];
 
     security.sudo.extraRules = [{
