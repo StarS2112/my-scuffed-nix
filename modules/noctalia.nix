@@ -12,7 +12,9 @@
     enable = true;
     recommendedServices.enable = true;
    };
-  programs.noctalia.systemd.enable = true;
+  # Umbriel starts Noctalia itself (autostart in home/config/umbriel/config.toml); a systemd
+  # service on top only starts a second copy that exits and shows up as a failed unit.
+  programs.noctalia.systemd.enable = false;
   services.displayManager.noctalia-greeter = {
     enable = true;
     settings = {
