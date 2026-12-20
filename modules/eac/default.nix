@@ -89,6 +89,25 @@ in
         # Rebuilds must never touch firmware boot entries: "CachyOS EAC" has to stay first in
         # BootOrder (NixOS's own systemd-boot is unsigned and refused with Secure Boot on).
         boot.loader.efi.canTouchEfiVariables = lib.mkForce false;
+
+        # Other systems (Windows repairs/updates) can move themselves to the front of BootOrder.
+        # At every boot, put "CachyOS EAC" back first. Only reorders; never creates or deletes
+        # entries, and does nothing if the entry is missing (then run `eac-boot setup`).
+        systemd.services.eac-boot-order = {
+          description = "Keep CachyOS EAC first in the firmware boot order";
+          wantedBy = [ "multi-user.target" ];
+          serviceConfig.Type = "oneshot";
+          path = [ pkgs.efibootmgr pkgs.gnused pkgs.gnugrep pkgs.coreutils ];
+          script = ''
+            num=$(efibootmgr | sed -nE 's/^Boot([0-9A-F]{4})\*? CachyOS EAC(\s.*)?$/\1/p' | head -n1)
+            if [ -z "$num" ]; then echo "no 'CachyOS EAC' entry, nothing to do"; exit 0; fi
+            order=$(efibootmgr | sed -n 's/^BootOrder: *//p')
+            case "$order" in "$num"|"$num",*) echo "BootOrder OK: $order"; exit 0 ;; esac
+            rest=$(printf '%s\n' "$order" | tr ',' '\n' | grep -vx "$num" | paste -sd, || true)
+            efibootmgr --quiet --bootorder "$num''${rest:+,$rest}"
+            echo "BootOrder: $order -> $(efibootmgr | sed -n 's/^BootOrder: *//p')"
+          '';
+        };
       }
     ]))
 

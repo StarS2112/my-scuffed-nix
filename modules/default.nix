@@ -14,5 +14,6 @@
     ./environment.nix
     ./apps
     ./eac
+    ./windows
   ];
 }

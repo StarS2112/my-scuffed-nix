@@ -30,6 +30,7 @@
     downloads.enable = true;   # qBittorrent
     art.enable = true;         # Krita
     music.enable = true;       # LMMS
+    windows.enable = true;     # "Reboot to Windows" (Windows 11 on the AGI SSD)
   };
 
   # Fortnite / Easy Anti-Cheat (modules/eac/README.md).

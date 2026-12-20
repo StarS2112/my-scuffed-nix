@@ -81,6 +81,7 @@ off unless switched on):
 | `dots.downloads.enable` | qBittorrent |
 | `dots.art.enable` | Krita |
 | `dots.music.enable` | LMMS |
+| `dots.windows.enable` | Dual boot: a "Reboot to Windows" menu entry and `reboot-windows` command (starts Windows once from its own drive; the next restart returns to NixOS). See [`modules/windows/`](modules/windows/) |
 | `eac.enable` | Fortnite / Easy Anti-Cheat: CachyOS's signed EAC kernel, `eac-boot`, the Epic Games Launcher wrapper and a Fortnite menu entry. See below |
 
 The groups live in `modules/apps/`, one small file each, so they are easy to read or change.
